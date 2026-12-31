@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Habib's Atelier — Luxury Design Tokens & Themes (Pearl Couture & Obsidian Noir)
+   ========================================================================== */
+
+:root,
+:root[data-theme="pearl"] {
+  color-scheme: light;
+  --bg: #faf7f2;
+  --bg-elevated: #ffffff;
+  --bg-soft: #f2ece3;
+  --bg-muted: #e8dfd3;
+  --bg-glass: rgba(250, 247, 242, 0.86);
+  --bg-glass-strong: rgba(255, 255, 255, 0.94);
+
+  --ink: #171311;
+  --ink-secondary: #4c433e;
+  --ink-muted: #726760;
+  --ink-subtle: #9a8f87;
+
+  --accent: #a67c3e;
+  --accent-deep: #825d27;
+  --accent-light: #d7b67f;
+  --accent-soft: rgba(166, 124, 62, 0.12);
+
+  --rose: #923a53;
+  --rose-soft: rgba(146, 58, 83, 0.10);
+
+  --emerald: #1f6f54;
+  --emerald-soft: rgba(31, 111, 84, 0.11);
+
+  --cta-bg: #171311;
+  --cta-ink: #faf7f2;
+  --cta-hover: #2d2521;
+
+  --border: rgba(23, 19, 17, 0.09);
+  --border-strong: rgba(166, 124, 62, 0.36);
+
+  --shadow-xs: 0 2px 8px rgba(23, 19, 17, 0.04);
+  --shadow-sm: 0 6px 20px rgba(23, 19, 17, 0.06);
+  --shadow-md: 0 14px 36px rgba(23, 19, 17, 0.09);
+  --shadow-lg: 0 24px 56px rgba(23, 19, 17, 0.14);
+  --shadow-accent: 0 10px 26px rgba(166, 124, 62, 0.24);
+
+  --hero-glow: radial-gradient(60% 55% at 50% 25%, rgba(215, 182, 127, 0.20) 0%, rgba(146, 58, 83, 0.07) 48%, transparent 100%);
+  --card-scrim: linear-gradient(180deg, rgba(17, 13, 11, 0.05) 0%, rgba(17, 13, 11, 0.20) 48%, rgba(17, 13, 11, 0.84) 100%);
+}
+
+:root[data-theme="obsidian"] {
+  color-scheme: dark;
+  --bg: #0c0a09;
+  --bg-elevated: #171311;
+  --bg-soft: #211b18;
+  --bg-muted: #2c2420;
+  --bg-glass: rgba(12, 10, 9, 0.84);
+  --bg-glass-strong: rgba(23, 19, 17, 0.95);
+
+  --ink: #f6f0e8;
+  --ink-secondary: #d7cdc2;
+  --ink-muted: #a69a8f;
+  --ink-subtle: #786d64;
+
+  --accent: #d8b272;
+  --accent-deep: #eccd95;
+  --accent-light: #b68e4d;
+  --accent-soft: rgba(216, 178, 114, 0.15);
+
+  --rose: #e0869e;
+  --rose-soft: rgba(224, 134, 158, 0.14);
+
+  --emerald: #52c498;
+  --emerald-soft: rgba(82, 196, 152, 0.15);
+
+  --cta-bg: #d8b272;
+  --cta-ink: #120e0c;
+  --cta-hover: #e5c48a;
+
+  --border: rgba(246, 240, 232, 0.10);
+  --border-strong: rgba(216, 178, 114, 0.38);
+
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+  --shadow-accent: 0 10px 28px rgba(216, 178, 114, 0.22);
+
+  --hero-glow: radial-gradient(60% 55% at 50% 25%, rgba(216, 178, 114, 0.16) 0%, rgba(224, 134, 158, 0.08) 48%, transparent 100%);
+  --card-scrim: linear-gradient(180deg, rgba(10, 8, 7, 0.06) 0%, rgba(10, 8, 7, 0.22) 48%, rgba(10, 8, 7, 0.90) 100%);
+}
+
+:root {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-luxury);
+  --transition-med: 300ms var(--ease-luxury);
+  --transition-slow: 480ms var(--ease-luxury);
+
+  --header-h: 64px;
+  --bottom-nav-h: 72px;
+  --container-max: 1220px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 74px;
+  }
+}

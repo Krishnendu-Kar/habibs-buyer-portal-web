@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Stylists &amp; Lookbook | Alfaz Habibs Tamluk</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="description" content="Explore master hairstylists and curated haircut lookbook inspirations at Alfaz Habibs Tamluk.">
+  <script>(function(){try{var t=JSON.parse(localStorage.getItem("habibs_theme_v1"));if(t==="obsidian")document.documentElement.setAttribute("data-theme","obsidian");}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="chromeHeader"></div>
+
+  <main>
+    <!-- Lookbook Gallery Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow">Curated Inspiration</span>
+            <h1 class="section-title">The Atelier <em>Lookbook</em></h1>
+            <p class="section-subtitle">Tap any finish below to inspect its matching haircut service or request that exact silhouette for your appointment.</p>
+          </div>
+          <div class="filter-bar wrap" id="lookbookFilterBar">
+            <button type="button" class="chip active" data-look-cat="All">All Looks</button>
+            <button type="button" class="chip" data-look-cat="Signature Cuts">Signature Cuts</button>
+            <button type="button" class="chip" data-look-cat="Men's Grooming">Men's Grooming</button>
+            <button type="button" class="chip" data-look-cat="Styling & Finish">Styling &amp; Finish</button>
+            <button type="button" class="chip" data-look-cat="Scalp & Care">Scalp &amp; Care</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="lookbookGrid"></div>
+      </div>
+    </section>
+
+    <!-- Master Stylists Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Artisans Behind the Shears</span>
+          <h2 class="section-title">Master <em>Stylists</em></h2>
+          <p class="section-subtitle">Choose your preferred hair architect at Alfaz Habibs Tamluk, or let the studio match you based on texture and silhouette goals.</p>
+        </div>
+
+        <div class="grid-2" id="stylistsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="visit-tray" id="visitTray">
+    <div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;opacity:0.8;">Curated Visit</div>
+      <div style="font-size:14px;font-weight:600;" data-tray-summary>0 services selected</div>
+    </div>
+    <a href="book.html" class="btn btn-accent btn-sm">Continue to Book →</a>
+  </div>
+
+  <div id="chromeFooter"></div>
+  <div id="chromeDock"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      AtelierUI.initChrome("stylists");
+      const Store = window.AtelierStore;
+
+      let activeLookCat = "All";
+
+      function renderLookbook() {
+        const items = Store.lookbook.filter(function (l) {
+          return activeLookCat === "All" || l.tag === activeLookCat;
+        });
+
+        document.getElementById("lookbookGrid").innerHTML = items.map(function (item) {
+          return `
+            <article class="service-card">
+              <div class="service-media">
+                <img src="${AtelierUI.escapeHtml(item.image)}" alt="${AtelierUI.escapeHtml(item.title)}" loading="lazy">
+                <div class="service-media-overlay">
+                  <div class="media-badges-top">
+                    <span class="glass-pill">${AtelierUI.escapeHtml(item.tag)}</span>
+                  </div>
+                  <div class="media-meta-bottom">
+                    <span>${AtelierUI.escapeHtml(item.hairType)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="service-body">
+                <div>
+                  <h3 class="service-title">${AtelierUI.escapeHtml(item.title)}</h3>
+                  <p class="service-desc">${AtelierUI.escapeHtml(item.note)}</p>
+                </div>
+                <div class="service-actions">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="AtelierUI.openServiceDetail('${AtelierUI.escapeHtml(item.serviceId)}')">Cut Details</button>
+                  <a href="book.html?service=${encodeURIComponent(item.serviceId)}&look=${encodeURIComponent(item.title)}" class="btn btn-primary btn-sm">Request Look →</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderStylists() {
+        const stylists = Store.getStylists();
+
+        document.getElementById("stylistsGrid").innerHTML = stylists.map(function (st) {
+          return `
+            <article class="stylist-card">
+              <div class="stylist-head">
+                <div class="stylist-avatar">
+                  <img src="${AtelierUI.escapeHtml(st.image)}" alt="${AtelierUI.escapeHtml(st.name)}">
+                </div>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <h3 class="font-serif" style="font-size:1.55rem;line-height:1.05;">${AtelierUI.escapeHtml(st.name)}</h3>
+                    <span class="inclusion-tag" style="background:var(--accent-soft);color:var(--accent-deep);border-color:var(--border-strong);">★ ${AtelierUI.escapeHtml(st.rating)}</span>
+                  </div>
+                  <div style="font-size:13px;font-weight:600;color:var(--rose);margin-top:2px;">${AtelierUI.escapeHtml(st.role)}</div>
+                  <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${AtelierUI.escapeHtml(st.experience)} • Alfaz Habibs Tamluk</div>
+                </div>
+              </div>
+
+              <p style="font-size:14px;color:var(--ink-secondary);">${AtelierUI.escapeHtml(st.bio)}</p>
+
+              <div class="inclusion-tags">
+                ${st.specialties.map(function (sp) {
+                  return '<span class="inclusion-tag">' + AtelierUI.escapeHtml(sp) + "</span>";
+                }).join("")}
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
+                <span style="font-size:12px;color:var(--ink-muted);">Accepting consultations</span>
+                <a href="book.html?stylist=${encodeURIComponent(st.id)}" class="btn btn-primary btn-sm">Book with ${AtelierUI.escapeHtml(st.name.split(" ")[0])} →</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("lookbookFilterBar").addEventListener("click", function (e) {
+        const chip = e.target.closest("[data-look-cat]");
+        if (!chip) return;
+        activeLookCat = chip.getAttribute("data-look-cat");
+        document.querySelectorAll("#lookbookFilterBar .chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        renderLookbook();
+      });
+
+      renderLookbook();
+      renderStylists();
+    });
+  </script>
+</body>
+</html>
