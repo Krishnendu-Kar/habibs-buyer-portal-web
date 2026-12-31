@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Service Menu | Amjad Habibs Tamluk</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="description" content="Explore Amjad Habibs Tamluk signature haircuts, men's precision fades, silk blowouts, and botanical scalp rituals. Consultation-first menu.">
+  <script>(function(){try{var t=JSON.parse(localStorage.getItem("habibs_theme_v1"));if(t==="obsidian")document.documentElement.setAttribute("data-theme","obsidian");}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="chromeHeader"></div>
+
+  <!-- Sticky Frosted Search & Category Strip (Saundarya-inspired) -->
+  <div class="sticky-filter-bar">
+    <div class="container" style="display:grid;gap:10px;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:nowrap;">
+        <div class="hero-search-pill" style="flex:1;min-width:0;max-width:none;box-shadow:none;padding:4px 10px 4px 12px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--rose);flex-shrink:0;">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input type="search" id="menuSearchInput" placeholder="Search haircut, fade, spa..." aria-label="Filter services by keyword">
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" style="display:none;" aria-label="Clear search">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm refine-trigger" id="toggleRefineBtn" aria-label="Refine filters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span class="refine-label">Refine</span>
+        </button>
+      </div>
+
+      <div class="filter-bar" id="categoryTabs"></div>
+
+      <!-- Expandable Refine Drawer -->
+      <div id="refinePanel" style="display:none;padding:14px 16px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border);border-top:2.5px solid var(--accent);gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="eyebrow">Refine Listings</span>
+          <button type="button" class="icon-btn" id="closeRefineTopBtn" style="width:30px;height:30px;" aria-label="Close refine filters"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+          <label class="field">
+            <span class="field-label">Guest Profile</span>
+            <select class="select" id="audienceSelect" style="min-height:40px;padding:8px 12px;">
+              <option value="All">All Profiles</option>
+              <option value="Women">Women</option>
+              <option value="Men">Men</option>
+              <option value="Unisex">Unisex</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Service Duration</span>
+            <select class="select" id="durationSelect" style="min-height:40px;padding:8px 12px;">
+              <option value="All">Any Duration</option>
+              <option value="quick">Focused (≤ 40 min)</option>
+              <option value="standard">Signature (45–60 min)</option>
+              <option value="extended">Extended Ritual (65+ min)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Stylist Craft Tier</span>
+            <select class="select" id="tierSelect" style="min-height:40px;padding:8px 12px;">
+              <option value="All">All Stylist Tiers</option>
+              <option value="Creative Director">Creative Director</option>
+              <option value="Master">Master Stylist / Barber</option>
+              <option value="Senior">Senior Stylist</option>
+              <option value="Specialist">Texture &amp; Therapy Specialist</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset All</button>
+          <button type="button" class="btn btn-primary btn-sm" id="closeRefineBtn">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head section-head-row">
+        <div>
+          <span class="eyebrow">Bespoke Haircut Directory</span>
+          <h1 class="section-title">The Atelier <em>Service Menu</em></h1>
+          <p class="section-subtitle">Browse every haircut, grooming craft, and scalp ritual in detail. Every chair reservation begins with a complimentary stylist consultation.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="inclusion-tag" id="resultCountBadge" style="background:var(--bg-soft);border-color:var(--border-steel);color:var(--ink);">Loading menu...</span>
+        </div>
+      </div>
+
+      <div class="grid-3" id="servicesGrid"></div>
+
+      <div id="emptyState" style="display:none;text-align:center;padding:48px 20px;border-radius:16px;background:var(--bg-elevated);border:1px dashed var(--border-strong);margin-top:20px;">
+        <h3 class="font-serif" style="font-size:1.8rem;">No matching cuts found</h3>
+        <p style="color:var(--ink-muted);margin:8px 0 18px;">Try clearing your keyword or resetting your filter selections.</p>
+        <button type="button" class="btn btn-primary btn-sm" id="emptyResetBtn">Show All Services</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="section-tight band-navy">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+      <div>
+        <span class="eyebrow">Complimentary Atelier Mapping</span>
+        <h2 class="section-title" style="font-size:clamp(1.5rem,3.6vw,2.25rem);margin-top:4px;">Unsure Which <em>Cut Fits Best?</em></h2>
+        <p class="band-copy" style="font-size:13.5px;margin-top:4px;">Every visit at Amjad Habibs Tamluk begins with a 10-minute bone-structure &amp; texture consultation before the shears touch your hair.</p>
+      </div>
+      <a href="book.html" class="btn btn-primary">Book Consultation →</a>
+    </div>
+  </section>
+
+  <!-- Floating Visit Selection Bar -->
+  <div class="visit-tray" id="visitTray">
+    <div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;opacity:0.8;">Curated Visit</div>
+      <div style="font-size:14px;font-weight:600;" data-tray-summary>0 services selected</div>
+    </div>
+    <a href="book.html" class="btn btn-accent btn-sm">Continue to Book →</a>
+  </div>
+
+  <div id="chromeFooter"></div>
+  <div id="chromeDock"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      AtelierUI.initChrome("services");
+      const Store = window.AtelierStore;
+      const params = new URLSearchParams(window.location.search);
+
+      const state = {
+        category: params.get("category") || "All Services",
+        query: params.get("q") || "",
+        audience: "All",
+        duration: "All",
+        tier: "All"
+      };
+
+      const searchInput = document.getElementById("menuSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      searchInput.value = state.query;
+
+      function renderCategoryTabs() {
+        const cats = Store.categories;
+        document.getElementById("categoryTabs").innerHTML = cats.map(function (c) {
+          const val = c.id === "all" ? "All Services" : c.label;
+          const active = state.category === val;
+          return '<button type="button" class="chip ' + (active ? "active" : "") + '" data-cat="' + AtelierUI.escapeHtml(val) + '">' + AtelierUI.escapeHtml(c.label) + "</button>";
+        }).join("");
+      }
+
+      function applyFilters() {
+        const services = Store.getServices();
+        const q = state.query.toLowerCase().trim();
+        clearBtn.style.display = q ? "inline-flex" : "none";
+
+        const filtered = services.filter(function (s) {
+          if (state.category !== "All Services" && s.category !== state.category) return false;
+          if (state.audience !== "All" && s.audience !== state.audience) return false;
+
+          if (state.duration === "quick" && s.duration > 40) return false;
+          if (state.duration === "standard" && (s.duration < 45 || s.duration > 60)) return false;
+          if (state.duration === "extended" && s.duration < 65) return false;
+
+          if (state.tier !== "All" && s.tier.toLowerCase().indexOf(state.tier.toLowerCase()) === -1) return false;
+
+          if (q) {
+            const haystack = (s.name + " " + s.category + " " + s.shortDesc + " " + s.inclusions.join(" ") + " " + s.bestFor.join(" ")).toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        const grid = document.getElementById("servicesGrid");
+        const empty = document.getElementById("emptyState");
+        document.getElementById("resultCountBadge").textContent = filtered.length + (filtered.length === 1 ? " bespoke listing" : " bespoke listings");
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+        } else {
+          empty.style.display = "none";
+          grid.innerHTML = filtered.map(AtelierUI.renderServiceCard).join("");
+        }
+        AtelierUI.updateBagIndicators();
+      }
+
+      function resetAll() {
+        state.category = "All Services";
+        state.query = "";
+        state.audience = "All";
+        state.duration = "All";
+        state.tier = "All";
+        searchInput.value = "";
+        document.getElementById("audienceSelect").value = "All";
+        document.getElementById("durationSelect").value = "All";
+        document.getElementById("tierSelect").value = "All";
+        renderCategoryTabs();
+        applyFilters();
+      }
+
+      document.getElementById("categoryTabs").addEventListener("click", function (e) {
+        const chip = e.target.closest("[data-cat]");
+        if (!chip) return;
+        state.category = chip.getAttribute("data-cat");
+        renderCategoryTabs();
+        applyFilters();
+      });
+
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value;
+        applyFilters();
+      });
+
+      clearBtn.addEventListener("click", function () {
+        state.query = "";
+        searchInput.value = "";
+        applyFilters();
+      });
+
+      const refinePanel = document.getElementById("refinePanel");
+      document.getElementById("toggleRefineBtn").addEventListener("click", function () {
+        refinePanel.style.display = refinePanel.style.display === "none" ? "grid" : "none";
+      });
+      document.getElementById("closeRefineBtn").addEventListener("click", function () {
+        refinePanel.style.display = "none";
+      });
+      document.getElementById("closeRefineTopBtn").addEventListener("click", function () {
+        refinePanel.style.display = "none";
+      });
+
+      document.getElementById("audienceSelect").addEventListener("change", function (e) {
+        state.audience = e.target.value;
+        applyFilters();
+      });
+      document.getElementById("durationSelect").addEventListener("change", function (e) {
+        state.duration = e.target.value;
+        applyFilters();
+      });
+      document.getElementById("tierSelect").addEventListener("change", function (e) {
+        state.tier = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", resetAll);
+      document.getElementById("emptyResetBtn").addEventListener("click", resetAll);
+
+      renderCategoryTabs();
+      applyFilters();
+    });
+  </script>
+</body>
+</html>

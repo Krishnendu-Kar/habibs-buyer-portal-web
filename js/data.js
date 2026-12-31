@@ -595,11 +595,11 @@
     },
 
     getTheme() {
-      return readStorage(STORAGE_KEYS.THEME, "pearl") === "obsidian" ? "obsidian" : "pearl";
+      return "pearl";
     },
 
-    setTheme(theme) {
-      writeStorage(STORAGE_KEYS.THEME, theme);
+    setTheme() {
+      writeStorage(STORAGE_KEYS.THEME, "pearl");
     },
 
     getNotifications() {

@@ -6,64 +6,13 @@
   <title>Reserve Your Chair | Amjad Habibs Tamluk</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="description" content="Request your bespoke haircut or grooming slot at Amjad Habibs Tamluk in under 30 seconds. Instant chair reservation.">
-  <script>(function(){try{var t=JSON.parse(localStorage.getItem("habibs_theme_v1"));if(t==="obsidian")document.documentElement.setAttribute("data-theme","obsidian");}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/layout.css?v=7">
+  <link rel="stylesheet" href="css/components.css?v=7">
   <style>
-    body {
-      --bg: #f5efe6;
-      --bg-elevated: #fffaf3;
-      --bg-soft: #ece1d5;
-      --bg-muted: #ddd0c1;
-      --ink: #2b211c;
-      --ink-secondary: #55453d;
-      --ink-muted: #79675d;
-      --ink-subtle: #9a887d;
-      --accent: #ad6647;
-      --accent-deep: #7d422f;
-      --accent-light: #d9a58f;
-      --accent-soft: rgba(173, 102, 71, 0.13);
-      --rose: #96505e;
-      --rose-soft: rgba(150, 80, 94, 0.11);
-      --emerald: #496b55;
-      --emerald-soft: rgba(73, 107, 85, 0.12);
-      --cta-bg: #405044;
-      --cta-ink: #fff9f1;
-      --cta-hover: #55675a;
-      --border: rgba(43, 33, 28, 0.10);
-      --border-strong: rgba(173, 102, 71, 0.42);
-      --shadow-accent: 0 10px 26px rgba(173, 102, 71, 0.20);
-      --hero-glow: radial-gradient(62% 52% at 50% 20%, rgba(217, 165, 143, 0.22) 0%, rgba(73, 107, 85, 0.08) 48%, transparent 100%);
-    }
-    :root[data-theme="obsidian"] body {
-      --bg: #110f0d;
-      --bg-elevated: #1d1815;
-      --bg-soft: #29211c;
-      --bg-muted: #342a24;
-      --ink: #f7eee5;
-      --ink-secondary: #dbcbbf;
-      --ink-muted: #ae9b90;
-      --ink-subtle: #7c6d64;
-      --accent: #d99070;
-      --accent-deep: #efb396;
-      --accent-light: #b96f50;
-      --accent-soft: rgba(217, 144, 112, 0.15);
-      --rose: #df9099;
-      --rose-soft: rgba(223, 144, 153, 0.14);
-      --emerald: #85b796;
-      --emerald-soft: rgba(133, 183, 150, 0.15);
-      --cta-bg: #d99070;
-      --cta-ink: #1b110d;
-      --cta-hover: #e4a687;
-      --border: rgba(247, 238, 229, 0.11);
-      --border-strong: rgba(217, 144, 112, 0.42);
-      --shadow-accent: 0 10px 28px rgba(217, 144, 112, 0.20);
-      --hero-glow: radial-gradient(62% 52% at 50% 20%, rgba(217, 144, 112, 0.16) 0%, rgba(133, 183, 150, 0.07) 48%, transparent 100%);
-    }
     .book-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -88,29 +37,28 @@
     .step-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-top: 2.5px solid var(--navy);
+      border-radius: var(--radius-md);
       padding: 15px;
       display: grid;
       gap: 14px;
       min-width: 0;
       max-width: 100%;
+      box-shadow: var(--shadow-xs);
     }
     @media (min-width: 480px) {
       .step-card {
-        padding: 20px;
+        padding: 22px;
       }
     }
     .step-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--accent-deep);
-    }
-    [data-theme="obsidian"] .step-badge {
       color: var(--accent);
     }
     .service-toggle-grid {
@@ -128,8 +76,8 @@
       text-align: left;
       width: 100%;
       min-width: 0;
-      padding: 10px 12px;
-      border-radius: 14px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-soft);
       display: flex;
@@ -156,13 +104,14 @@
     }
     .slot-chip {
       padding: 9px 4px;
-      border-radius: 12px;
+      border-radius: var(--radius-xs);
       border: 1px solid var(--border);
       background: var(--bg-soft);
       font-size: 12px;
       font-weight: 600;
       text-align: center;
       min-width: 0;
+      color: var(--ink);
       transition: all var(--transition-fast);
     }
     @media (min-width: 480px) {
@@ -172,15 +121,15 @@
       }
     }
     .slot-chip.active {
-      background: var(--cta-bg);
-      color: var(--cta-ink);
-      border-color: var(--border-strong);
+      background: #003049;
+      color: #FDF0D5;
+      border-color: #003049;
     }
     .pass-card {
-      background: linear-gradient(155deg, #405044 0%, #26362c 100%);
-      color: #fff9f1;
-      border: 1px solid rgba(255, 249, 241, 0.18);
-      border-radius: var(--radius-xl);
+      background: linear-gradient(150deg, #780000 0%, #480000 54%, #00273B 100%);
+      color: #FDF0D5;
+      border: 1px solid rgba(253, 240, 213, 0.28);
+      border-radius: var(--radius-lg);
       padding: 22px 16px;
       max-width: 580px;
       margin-inline: auto;
@@ -189,10 +138,15 @@
       gap: 16px;
       min-width: 0;
     }
-    :root[data-theme="obsidian"] .pass-card {
-      background: linear-gradient(155deg, #6f3f31 0%, #35201a 100%);
-      color: #fff4eb;
-      border-color: rgba(239, 179, 150, 0.28);
+    .pass-cal-btn {
+      background: #FDF0D5;
+      color: #003049;
+      border: 1px solid #FDF0D5;
+    }
+    .pass-cal-btn:hover {
+      background: #C1121F;
+      color: #FDF0D5;
+      border-color: #FDF0D5;
     }
     @media (min-width: 480px) {
       .pass-card {
@@ -285,32 +239,32 @@
           </div>
 
           <!-- Sticky Live Summary Panel -->
-          <aside class="book-summary-sticky step-card">
+          <aside class="book-summary-sticky step-card" style="border-top:3px solid #C1121F;">
             <span class="eyebrow">Live Visit Summary</span>
-            <h2 class="font-serif" style="font-size:1.75rem;line-height:1.1;">Your Atelier Request</h2>
+            <h2 class="font-serif" style="font-size:1.78rem;line-height:1.1;color:var(--ink);">Your Atelier Request</h2>
 
-            <div style="display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--border);font-size:13.5px;">
+            <div style="display:grid;gap:10px;padding:15px;border-radius:10px;background:#003049;color:#FDF0D5;border:1px solid rgba(102,155,188,0.4);font-size:13.5px;">
               <div style="display:flex;justify-content:space-between;gap:8px;">
-                <span style="color:var(--ink-muted);">Salon</span>
+                <span style="color:#9CC0D6;">Salon</span>
                 <strong id="summaryBranch">Amjad Habibs Tamluk</strong>
               </div>
               <div style="display:flex;justify-content:space-between;gap:8px;">
-                <span style="color:var(--ink-muted);">Stylist</span>
+                <span style="color:#9CC0D6;">Stylist</span>
                 <strong id="summaryStylist">Any Master Stylist</strong>
               </div>
               <div style="display:flex;justify-content:space-between;gap:8px;">
-                <span style="color:var(--ink-muted);">Date &amp; Time</span>
-                <strong id="summaryWhen">-</strong>
+                <span style="color:#9CC0D6;">Date &amp; Time</span>
+                <strong class="num-clean" id="summaryWhen">-</strong>
               </div>
               <div style="display:flex;justify-content:space-between;gap:8px;">
-                <span style="color:var(--ink-muted);">Est. Serve Time</span>
-                <strong id="summaryDuration">0 min</strong>
+                <span style="color:#9CC0D6;">Services</span>
+                <strong class="num-clean" id="summaryCount">0 selected</strong>
               </div>
             </div>
 
             <div style="display:grid;gap:8px;" id="summaryServicesList"></div>
 
-            <div style="padding:12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--border-strong);font-size:12.5px;color:var(--ink-secondary);">
+            <div style="padding:12px;border-radius:8px;background:var(--steel-soft);border:1px solid var(--border);border-left:3px solid var(--steel);font-size:12.5px;color:var(--ink-secondary);">
               Includes a 10-minute bone-structure &amp; texture consultation upon arrival. Final details confirmed in-studio.
             </div>
 
@@ -327,8 +281,8 @@
   <div id="chromeFooter"></div>
   <div id="chromeDock"></div>
 
-  <script defer src="js/data.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/data.js?v=7"></script>
+  <script defer src="js/app.js?v=7"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       AtelierUI.initChrome("book");
@@ -415,7 +369,7 @@
                 <div style="font-weight:600;font-size:13px;line-height:1.25;">${AtelierUI.escapeHtml(s.name)}</div>
                 <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">${s.duration} min • ${AtelierUI.escapeHtml(s.tier)}</div>
               </div>
-              <span style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border-strong);background:${selected ? "var(--cta-bg)" : "transparent"};color:${selected ? "var(--cta-ink)" : "var(--ink)"};flex-shrink:0;font-size:13px;">
+              <span style="width:24px;height:24px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--border-strong);background:${selected ? "#C1121F" : "transparent"};color:${selected ? "#FDF0D5" : "var(--ink)"};flex-shrink:0;font-size:13px;">
                 ${selected ? "✓" : "+"}
               </span>
             </button>
@@ -433,8 +387,7 @@
 
         const bagIds = Store.getVisitBag();
         const chosen = Store.getServices().filter(function (s) { return bagIds.indexOf(s.id) !== -1; });
-        const totalMins = chosen.reduce(function (sum, s) { return sum + (Number(s.duration) || 0); }, 0);
-        document.getElementById("summaryDuration").textContent = totalMins + " min";
+        document.getElementById("summaryCount").textContent = chosen.length + " selected";
 
         const listEl = document.getElementById("summaryServicesList");
         if (!chosen.length) {
@@ -544,36 +497,35 @@
         conf.innerHTML = `
           <div class="pass-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-              <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent-light);font-weight:700;">DIGITAL ATELIER PASS</span>
-              <span style="padding:5px 12px;border-radius:999px;background:rgba(217,165,143,0.18);color:var(--accent-light);font-size:11.5px;font-weight:600;">#${AtelierUI.escapeHtml(refId)}</span>
+              <span style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#669BBC;font-weight:700;">DIGITAL ATELIER PASS</span>
+              <span class="num-clean" style="padding:4px 10px;border-radius:6px;background:#C1121F;border:1px solid rgba(253,240,213,0.34);color:#FDF0D5;font-size:11.5px;font-weight:700;">#${AtelierUI.escapeHtml(refId)}</span>
             </div>
 
             <div>
-              <h2 class="font-serif" style="font-size:2.3rem;line-height:1.05;color:#fff;">We’ve Reserved Your Request, ${AtelierUI.escapeHtml(booking.guestName.split(" ")[0])}</h2>
-              <p style="font-size:14px;color:#cbbeb2;margin-top:6px;">Our concierge will confirm via ${AtelierUI.escapeHtml(booking.contactPref)} shortly.</p>
+              <h2 class="font-serif" style="font-size:2.3rem;line-height:1.05;color:#FDF0D5;">We’ve Reserved Your Request, ${AtelierUI.escapeHtml(booking.guestName.split(" ")[0])}</h2>
+              <p style="font-size:14px;color:rgba(253,240,213,0.82);margin-top:6px;">Our concierge will confirm via ${AtelierUI.escapeHtml(booking.contactPref)} shortly.</p>
             </div>
 
-            <div style="display:grid;gap:10px;padding:16px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-size:13.5px;">
-              <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#b8aa9e;">Studio</span><strong>${AtelierUI.escapeHtml(booking.branchName)}</strong></div>
-              <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#b8aa9e;">Date &amp; Slot</span><strong>${AtelierUI.escapeHtml(booking.date)} • ${AtelierUI.escapeHtml(booking.slot)}</strong></div>
-              <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#b8aa9e;">Stylist</span><strong>${AtelierUI.escapeHtml(booking.stylistName)}</strong></div>
-              <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#b8aa9e;">Est. Serve Time</span><strong>${booking.totalMinutes} min</strong></div>
+            <div style="display:grid;gap:10px;padding:16px;border-radius:12px;background:rgba(0,48,73,0.36);border:1px solid rgba(102,155,188,0.36);font-size:13.5px;">
+              <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#9CC0D6;">Studio</span><strong>${AtelierUI.escapeHtml(booking.branchName)}</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#9CC0D6;">Date &amp; Slot</span><strong class="num-clean">${AtelierUI.escapeHtml(booking.date)} • ${AtelierUI.escapeHtml(booking.slot)}</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:10px;"><span style="color:#9CC0D6;">Stylist</span><strong>${AtelierUI.escapeHtml(booking.stylistName)}</strong></div>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
               ${booking.services.map(function (s) {
-                return '<span style="padding:5px 11px;border-radius:999px;background:rgba(255,255,255,0.10);font-size:12px;">' + AtelierUI.escapeHtml(s.name) + "</span>";
+                return '<span style="padding:4px 10px;border-radius:6px;background:rgba(253,240,213,0.12);border:1px solid rgba(253,240,213,0.24);color:#FDF0D5;font-size:12px;">' + AtelierUI.escapeHtml(s.name) + "</span>";
               }).join("")}
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:6px;">
-              <button type="button" class="btn btn-accent btn-sm" id="downloadIcsBtn">Add to Calendar</button>
-              <a href="https://wa.me/${Store.config.whatsappNumber}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.28);">Send via WhatsApp</a>
+              <button type="button" class="btn pass-cal-btn btn-sm" id="downloadIcsBtn">Add to Calendar</button>
+              <a href="https://wa.me/${Store.config.whatsappNumber}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="background:transparent;color:#FDF0D5;border-color:rgba(253,240,213,0.4);">Send via WhatsApp</a>
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);font-size:13px;">
-              <a href="requests.html" style="color:var(--accent-light);font-weight:600;">View in My Requests →</a>
-              <a href="index.html" style="color:#cbbeb2;">Return Home</a>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid rgba(253,240,213,0.2);font-size:13px;">
+              <a href="requests.html" style="color:#FDF0D5;font-weight:700;text-decoration:underline;text-underline-offset:4px;">View in My Requests →</a>
+              <a href="index.html" style="color:#9CC0D6;">Return Home</a>
             </div>
           </div>
         `;

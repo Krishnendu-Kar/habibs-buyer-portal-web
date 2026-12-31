@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Shear | Premium haircut studio</title>
+<meta name="claude:search" content="A demo website for a premium haircut studio. Visitors browse services without prices and send a booking request. Mobile-first design in deep plum, porcelain and brass.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0efec;--card:#fff;--ink:#261620;--soft:#6d5d66;--plum:#2d1724;--on:#f3ece4;--brass:#b08d57;--line:#26162022;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#170c13;--card:#22121c;--ink:#f3ece4;--soft:#b9a7b1;--plum:#341a29;--line:#f3ece422;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#170c13;--card:#22121c;--ink:#f3ece4;--soft:#b9a7b1;--plum:#341a29;--line:#f3ece422;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bodoni Moda",Didot,serif;font-weight:400;line-height:1.1}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:960px;margin:auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.logo{font-size:1.4rem}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0);z-index:5}
+nav a{text-align:center;padding:16px 4px;color:var(--soft);border-top:2px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--brass);font-weight:500}
+main{padding-bottom:96px}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(2.8rem,12vw,4.6rem);margin-bottom:16px}
+h2{font-size:2.2rem;margin:24px 0 12px}
+h3{font-size:1.3rem}
+p{color:var(--soft)}
+.hero{display:grid;gap:30px}
+.mirror{height:360px;border-radius:999px 999px 0 0;background:linear-gradient(115deg,transparent 42%,#ffffff14 43% 52%,transparent 53%),var(--plum);border:1px solid var(--brass);outline:1px solid var(--brass);outline-offset:8px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:28px;text-align:center;color:var(--on);margin:8px 8px 0}
+.mirror em{font:italic 2rem/1.2 "Bodoni Moda",serif}
+.comb{width:150px;height:28px;margin-top:20px;border-top:7px solid var(--brass);background:repeating-linear-gradient(90deg,var(--brass) 0 2px,transparent 2px 7px)}
+.btn{display:inline-block;background:var(--plum);color:var(--on);border:1px solid var(--brass);border-radius:99px;padding:13px 28px;font-weight:400;cursor:pointer;margin-top:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px}
+.chips button{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--plum);color:var(--on);border-color:var(--brass)}
+.svc{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.svc small{color:var(--soft)}
+.svc button{background:none;border:1px solid var(--brass);border-radius:99px;padding:7px 18px;cursor:pointer}
+.band{background:var(--plum);color:var(--on);margin-top:52px;padding:36px 24px;border-radius:24px}
+.band p{color:#d9cbd2}
+.steps{list-style-position:inside;margin-top:12px}.steps li{padding:12px 0;border-bottom:1px solid var(--line)}
+form{display:grid;gap:14px;max-width:460px}
+label{display:grid;gap:5px;font-weight:400}
+input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}
+.msg{margin-top:18px;padding:18px;border:1px solid var(--brass);border-radius:16px}
+.msg:empty{display:none}
+@media(min-width:760px){
+nav{position:static;background:none;border:0;display:flex;gap:8px}
+header{flex-wrap:wrap}
+.hero{grid-template-columns:1fr 1fr;align-items:center;margin-top:24px}
+.mirror{height:480px}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="#home">Maison Shear</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#book">Book</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="view" id="home">
+    <div class="hero">
+      <div>
+        <h1>A haircut made around you</h1>
+        <p>Unhurried appointments, expert stylists and a finish you can recreate at home.</p>
+        <a class="btn" href="#book">Book an appointment</a>
+      </div>
+      <div class="mirror"><em>Take the chair.<br>We’ll take our time.</em><div class="comb" aria-hidden="true"></div></div>
+    </div>
+    <h2>Most requested</h2>
+    <div class="list" id="featured"></div>
+    <a class="btn" href="#services">See all services</a>
+  </section>
+
+  <section class="view" id="services">
+    <h2>Our services</h2>
+    <p>Choose what you need. Your stylist will confirm the details with you.</p>
+    <div class="chips" id="chips"></div>
+    <div class="list" id="all"></div>
+  </section>
+
+  <section class="view" id="studio">
+    <h2>The studio</h2>
+    <p>A calm space where each guest gets one stylist and their full attention.</p>
+    <h3 style="margin-top:28px">Your visit</h3>
+    <ol class="steps">
+      <li>Consultation about your hair, routine and the look you want</li>
+      <li>Wash and scalp massage</li>
+      <li>Precision cut</li>
+      <li>Styling and home-care advice</li>
+    </ol>
+    <div class="band">
+      <h3>Visit us</h3>
+      <p>Studio address goes here<br>Open daily, 10 am to 8 pm (sample hours)</p>
+      <a class="btn" href="#book">Book a visit</a>
+    </div>
+  </section>
+
+  <section class="view" id="book">
+    <h2>Book an appointment</h2>
+    <p style="margin-bottom:18px">Send a request and the studio will call you to confirm.</p>
+    <form id="form">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Mobile number<input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" title="10 to 15 digits" autocomplete="tel"></label>
+      <label>Service<select name="service" id="select" required></select></label>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+      <button class="btn" type="submit">Request appointment</button>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+</main>
+<script>
+// Edit services here. The admin demo will manage this same list.
+const services=[
+ ["Signature haircut","Haircuts","Consultation, wash, cut and finish","45 min",1],
+ ["Precision fade","Haircuts","Clean blend with sharp edges","40 min",1],
+ ["Layered cut","Haircuts","Movement and shape for longer hair","60 min",1],
+ ["Kids’ haircut","Haircuts","Gentle, patient and neat","30 min"],
+ ["Beard sculpting","Grooming","Shape, line-up and hot towel","30 min"],
+ ["Wash and blow-dry","Styling","Smooth or full of volume","35 min"],
+ ["Occasion styling","Styling","For weddings and celebrations","60 min"],
+ ["Hair colour","Colour and care","Shade consultation included","90 min"],
+ ["Scalp and hair spa","Colour and care","Deep nourishment and massage","50 min"]
+];
+const $=id=>document.getElementById(id);
+const row=s=>`<div class="svc"><div><h3>${s[0]}</h3><p>${s[2]}</p><small>${s[3]}</small></div><button data-s="${s[0]}" aria-label="Book ${s[0]}">Book</button></div>`;
+$("featured").innerHTML=services.filter(s=>s[4]).map(row).join("");
+const cats=["All",...new Set(services.map(s=>s[1]))];
+function filter(c){
+  $("chips").innerHTML=cats.map(x=>`<button aria-pressed="${x===c}" data-c="${x}">${x}</button>`).join("");
+  $("all").innerHTML=services.filter(s=>c==="All"||s[1]===c).map(row).join("");
+}
+filter("All");
+$("select").innerHTML='<option value="">Choose a service</option>'+services.map(s=>`<option>${s[0]}</option>`).join("");
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.c)filter(b.dataset.c);
+  if(b.dataset.s){$("select").value=b.dataset.s;location.hash="book"}
+});
+function route(){
+  let v=location.hash.slice(1);
+  if(!["home","services","studio","book"].includes(v))v="home";
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+v));
+  scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+$("form").date.min=d.toISOString().slice(0,10);
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target));
+  try{const all=JSON.parse(localStorage.getItem("bookings")||"[]");all.push(data);localStorage.setItem("bookings",JSON.stringify(all))}catch(x){}
+  $("msg").textContent=`Thank you, ${data.name}. Your request for ${data.service} on ${data.date} (${data.time.toLowerCase()}) is noted. This is a demo, so nothing has been sent.`;
+  e.target.reset();
+});
+</script>
+</body>
+</html>

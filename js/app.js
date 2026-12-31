@@ -17,7 +17,6 @@
     chevronDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
     bag: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
     bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
-    sunMoon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
     clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
     close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
     check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -34,21 +33,9 @@
       .replace(/'/g, "&#39;");
   }
 
-  function applyTheme(theme) {
-    const t = theme === "obsidian" ? "obsidian" : "pearl";
-    document.documentElement.setAttribute("data-theme", t);
-    Store.setTheme(t);
-    const themeLabel = document.getElementById("themeToggleBtn");
-    if (themeLabel) {
-      themeLabel.title = t === "obsidian" ? "Switch to Pearl Couture Light" : "Switch to Obsidian Noir Dark";
-    }
-  }
-
-  function toggleTheme() {
-    const current = Store.getTheme();
-    const next = current === "pearl" ? "obsidian" : "pearl";
-    applyTheme(next);
-    showToast(next === "obsidian" ? "Switched to Obsidian Noir theme" : "Switched to Pearl Couture theme");
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", "pearl");
+    Store.setTheme("pearl");
   }
 
   let toastTimer = null;
@@ -115,10 +102,7 @@
       tray.classList.toggle("visible", count > 0 && !isTrayClosed());
       const label = tray.querySelector("[data-tray-summary]");
       if (label) {
-        const isSmall = window.innerWidth < 640;
-        label.textContent = isSmall
-          ? count + (count === 1 ? " cut" : " cuts") + " • " + totalMins + "m"
-          : count + (count === 1 ? " service selected" : " services selected") + " • Est. " + totalMins + " min";
+        label.textContent = count + (count === 1 ? " service added" : " services added");
       }
     }
 
@@ -360,8 +344,8 @@
           }).join("")}
         </div>
         <div style="padding:14px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--border-strong);display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:13.5px;">
-          <span>Estimated Serve Time</span>
-          <strong>${totalMins} min • Consultation Included</strong>
+          <span>Selected Services</span>
+          <strong>${items.length} ${items.length === 1 ? "service" : "services"} • Consultation Included</strong>
         </div>
         <div style="display:flex;gap:10px;">
           <button type="button" class="btn btn-outline" onclick="AtelierUI.clearBag()">Clear</button>
@@ -395,7 +379,7 @@
               <span class="glass-pill tier">${escapeHtml(service.tier)}</span>
             </div>
             <div class="media-meta-bottom">
-              <span style="display:inline-flex;align-items:center;gap:5px;">${ICONS.clock} ${escapeHtml(service.duration)} min</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;">${ICONS.clock} <span class="num-clean">${escapeHtml(service.duration)} min</span></span>
               <span>${escapeHtml(service.audience)}</span>
             </div>
           </div>
@@ -405,9 +389,9 @@
             <h3 class="service-title">${escapeHtml(service.name)}</h3>
             <p class="service-desc">${escapeHtml(service.shortDesc)}</p>
           </div>
-          <div class="inclusion-tags">
+          <div class="service-highlights">
             ${service.inclusions.slice(0, 2).map(function (inc) {
-              return '<span class="inclusion-tag">' + escapeHtml(inc) + "</span>";
+              return '<span class="service-highlight-item">' + escapeHtml(inc) + "</span>";
             }).join("")}
           </div>
           <div class="service-actions">
@@ -441,16 +425,16 @@
       headerMount.outerHTML = `
         ${promoDismissed ? "" : `
         <div class="promo-strip" id="promoStrip">
-          <span>Complimentary Consultation</span> • Open Daily 10 AM – 9 PM
+          <span>Complimentary Consultation</span> • Open Daily <span style="text-transform:none;font-weight:500;letter-spacing:0.01em;white-space:nowrap;">10 AM – 9 PM</span>
           <button type="button" class="promo-close" id="promoCloseBtn" aria-label="Dismiss announcement">${ICONS.close}</button>
         </div>`}
         <header class="site-header" id="siteHeader">
           <div class="container header-inner">
             <div class="brand-group">
               <a href="index.html" class="brand-logo" aria-label="${escapeHtml(cfg.brandName)} Home">
-                <span class="brand-mark">${escapeHtml(cfg.shortMark)}</span>
                 <span class="brand-text">
-                  <span class="brand-name">${escapeHtml(cfg.brandName)}</span>
+                  <span class="brand-name">Amjad Habibs <em class="brand-city">Tamluk</em></span>
+                  <span class="brand-rule" aria-hidden="true"></span>
                   <span class="brand-tag">${escapeHtml(cfg.tagline)}</span>
                 </span>
               </a>
@@ -467,7 +451,6 @@
                 ${ICONS.bell}
                 <span class="badge-count" data-notif-count data-count="0"></span>
               </button>
-              <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch color theme">${ICONS.sunMoon}</button>
               <button type="button" class="icon-btn" id="bagDrawerBtn" aria-label="Open selected services list">
                 ${ICONS.bag}
                 <span class="badge-count" data-bag-count data-count="0"></span>
@@ -518,16 +501,16 @@
             <div class="footer-grid">
               <div>
                 <a href="index.html" class="brand-logo" style="margin-bottom:12px;">
-                  <span class="brand-mark">${escapeHtml(cfg.shortMark)}</span>
                   <span class="brand-text">
-                    <span class="brand-name">${escapeHtml(cfg.brandName)}</span>
+                    <span class="brand-name">Amjad Habibs <em class="brand-city">Tamluk</em></span>
+                    <span class="brand-rule" aria-hidden="true"></span>
                     <span class="brand-tag">${escapeHtml(cfg.tagline)}</span>
                   </span>
                 </a>
-                <p style="font-size:13.5px;color:var(--ink-muted);max-width:36ch;margin-bottom:14px;">
+                <p class="footer-lead">
                   Unhurried signature haircuts, precision fades, and restorative scalp rituals tailored around your bone structure and daily routine.
                 </p>
-                <a href="book.html" class="btn btn-outline btn-sm">Request Private Consultation</a>
+                <a href="book.html" class="footer-cta">Request Private Consultation</a>
               </div>
               <div>
                 <div class="footer-title">Explore</div>
@@ -565,9 +548,6 @@
       `;
     }
 
-    const themeBtn = document.getElementById("themeToggleBtn");
-    if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
-
     const promoClose = document.getElementById("promoCloseBtn");
     if (promoClose) {
       promoClose.addEventListener("click", function () {
@@ -581,8 +561,8 @@
     if (tray) {
       tray.innerHTML = `
         <div class="visit-tray-meta">
-          <div class="visit-tray-kicker">Curated Visit</div>
-          <div class="visit-tray-summary" data-tray-summary>0 services selected</div>
+          <div class="visit-tray-kicker">Your Visit List</div>
+          <div class="visit-tray-summary" data-tray-summary>0 services added</div>
         </div>
         <div class="visit-tray-actions">
           <a href="book.html" class="btn btn-accent btn-sm">Book →</a>
@@ -641,7 +621,6 @@
     closeSheet: closeSheet,
     updateBagIndicators: updateBagIndicators,
     updateNotifIndicators: updateNotifIndicators,
-    showToast: showToast,
-    toggleTheme: toggleTheme
+    showToast: showToast
   };
 })(window, document);

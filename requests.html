@@ -6,13 +6,12 @@
   <title>My Requests | Amjad Habibs Tamluk</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="description" content="Track, manage, or cancel your haircut and grooming appointment requests at Amjad Habibs Tamluk.">
-  <script>(function(){try{var t=JSON.parse(localStorage.getItem("habibs_theme_v1"));if(t==="obsidian")document.documentElement.setAttribute("data-theme","obsidian");}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/layout.css?v=7">
+  <link rel="stylesheet" href="css/components.css?v=7">
 </head>
 <body>
   <div id="chromeHeader"></div>
@@ -44,9 +43,9 @@
     </section>
 
     <!-- Compact Salon Concierge Strip -->
-    <section class="section-tight" id="concierge">
+    <section class="section-tight band-navy" id="concierge">
       <div class="container">
-        <div class="atelier-surface" id="salonConciergeCard"></div>
+        <div id="salonConciergeCard"></div>
       </div>
     </section>
   </main>
@@ -56,8 +55,8 @@
   <div id="chromeFooter"></div>
   <div id="chromeDock"></div>
 
-  <script defer src="js/data.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/data.js?v=7"></script>
+  <script defer src="js/app.js?v=7"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       AtelierUI.initChrome("requests");
@@ -87,17 +86,18 @@
         container.innerHTML = bookings.map(function (b) {
           const isCancelled = b.status === "Cancelled";
           const statusStyle = isCancelled
-            ? "background:var(--rose-soft);color:var(--rose);"
+            ? "background:var(--steel-soft);color:var(--steel-text);"
             : b.status === "Confirmed"
               ? "background:var(--emerald-soft);color:var(--emerald);"
-              : "background:var(--accent-soft);color:var(--accent-deep);";
+              : "background:var(--accent-soft);color:var(--accent);";
+          const borderAccent = isCancelled ? "var(--steel)" : b.status === "Confirmed" ? "var(--emerald)" : "var(--accent)";
           const waMsg = encodeURIComponent(
             "Hi Amjad Habibs Tamluk, following up on my appointment request #" + b.refId +
             " for " + b.date + " (" + b.slot + ")."
           );
 
           return `
-            <article class="atelier-surface" style="display:grid;gap:12px;">
+            <article class="atelier-surface" style="display:grid;gap:12px;border-left:3px solid ${borderAccent};">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
                 <div>
                   <span class="num-clean" style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:var(--ink-muted);">REF #${AtelierUI.escapeHtml(b.refId)}</span>
@@ -109,7 +109,6 @@
               <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink-secondary);">
                 <span><strong>Guest:</strong> ${AtelierUI.escapeHtml(b.guestName)}</span>
                 <span><strong>Stylist:</strong> ${AtelierUI.escapeHtml(b.stylistName)}</span>
-                <span><strong>Est. Serve Time:</strong> ${b.totalMinutes} min</span>
               </div>
 
               <div class="inclusion-tags">
@@ -135,14 +134,14 @@
       function renderConcierge() {
         const cfg = Store.config;
         document.getElementById("salonConciergeCard").innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
             <div>
               <span class="eyebrow">${AtelierUI.escapeHtml(cfg.area)}</span>
-              <h2 class="font-serif" style="font-size:1.6rem;margin-top:2px;">${AtelierUI.escapeHtml(cfg.brandName)}</h2>
-              <p style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;">${AtelierUI.escapeHtml(cfg.address)} • ${AtelierUI.escapeHtml(cfg.hours)}</p>
+              <h2 class="section-title" style="font-size:clamp(1.5rem,3.4vw,2rem);margin-top:4px;">${AtelierUI.escapeHtml(cfg.brandName)}</h2>
+              <p class="band-copy" style="font-size:13.5px;margin-top:4px;">${AtelierUI.escapeHtml(cfg.address)} • ${AtelierUI.escapeHtml(cfg.hours)}</p>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="tel:${AtelierUI.escapeHtml(cfg.phoneDisplay.replace(/\s+/g, ""))}" class="btn btn-outline btn-sm">Call Salon</a>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="tel:${AtelierUI.escapeHtml(cfg.phoneDisplay.replace(/\s+/g, ""))}" class="footer-cta">Call Salon</a>
               <a href="https://wa.me/${AtelierUI.escapeHtml(cfg.whatsappNumber)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
             </div>
           </div>

@@ -6,13 +6,12 @@
   <title>Stylists &amp; Lookbook | Amjad Habibs Tamluk</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="description" content="Explore master hairstylists and curated haircut lookbook inspirations at Amjad Habibs Tamluk.">
-  <script>(function(){try{var t=JSON.parse(localStorage.getItem("habibs_theme_v1"));if(t==="obsidian")document.documentElement.setAttribute("data-theme","obsidian");}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tokens.css?v=7">
+  <link rel="stylesheet" href="css/layout.css?v=7">
+  <link rel="stylesheet" href="css/components.css?v=7">
 </head>
 <body>
   <div id="chromeHeader"></div>
@@ -41,7 +40,7 @@
     </section>
 
     <!-- Master Stylists Section -->
-    <section class="section">
+    <section class="section band-cream">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Artisans Behind the Shears</span>
@@ -65,8 +64,8 @@
   <div id="chromeFooter"></div>
   <div id="chromeDock"></div>
 
-  <script defer src="js/data.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/data.js?v=7"></script>
+  <script defer src="js/app.js?v=7"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       AtelierUI.initChrome("stylists");
@@ -120,10 +119,10 @@
                 </div>
                 <div style="flex:1;min-width:0;">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <h3 class="font-serif" style="font-size:1.55rem;line-height:1.05;">${AtelierUI.escapeHtml(st.name)}</h3>
-                    <span class="inclusion-tag" style="background:var(--accent-soft);color:var(--accent-deep);border-color:var(--border-strong);">★ ${AtelierUI.escapeHtml(st.rating)}</span>
+                    <h3 class="font-serif" style="font-size:1.58rem;line-height:1.05;color:var(--ink);">${AtelierUI.escapeHtml(st.name)}</h3>
+                    <span class="inclusion-tag" style="background:var(--navy);color:#FDF0D5;border-color:var(--border-steel);">★ ${AtelierUI.escapeHtml(st.rating)}</span>
                   </div>
-                  <div style="font-size:13px;font-weight:600;color:var(--rose);margin-top:2px;">${AtelierUI.escapeHtml(st.role)}</div>
+                  <div style="font-size:12.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);margin-top:3px;">${AtelierUI.escapeHtml(st.role)}</div>
                   <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${AtelierUI.escapeHtml(st.experience)} • Amjad Habibs Tamluk</div>
                 </div>
               </div>
