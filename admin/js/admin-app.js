@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Alfaz Habibs Tamluk — Admin Router, Modals & Event Wiring
+   Amjad Habibs Tamluk — Admin Router, Modals & Event Wiring
    ========================================================================== */
 
 (function (window, document) {
@@ -32,7 +32,7 @@
     empYear: now.getFullYear(),
     showSensitiveIds: false,
     waPhone: "+91 98300 00000",
-    waMessage: "Hello! *Alfaz Habibs Tamluk* confirms your haircut appointment. Arrive 5 minutes early for your complimentary consultation.",
+    waMessage: "Hello! *Amjad Habibs Tamluk* confirms your haircut appointment. Arrive 5 minutes early for your complimentary consultation.",
     waLogFilter: "All",
     waLogQuery: ""
   };
@@ -512,7 +512,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <span class="eyebrow">Demo Access Control</span>
-          <h3 class="font-serif" style="font-size:1.75rem;">Alfaz Habibs Admin Sign-In</h3>
+          <h3 class="font-serif" style="font-size:1.75rem;">Amjad Habibs Admin Sign-In</h3>
         </div>
         <button type="button" class="icon-btn" onclick="AdminApp.closeModal()">✕</button>
       </div>
@@ -864,7 +864,7 @@
         const phone = btn.getAttribute("data-wa-pick-guest");
         const name = btn.getAttribute("data-wa-guest-name");
         state.waPhone = phone;
-        state.waMessage = "Hello " + name + "! *Alfaz Habibs Tamluk* confirms your upcoming haircut visit. Reply here if you need any changes.";
+        state.waMessage = "Hello " + name + "! *Amjad Habibs Tamluk* confirms your upcoming haircut visit. Reply here if you need any changes.";
         render();
       });
     });
@@ -873,9 +873,9 @@
       btn.addEventListener("click", function () {
         const idx = Number(btn.getAttribute("data-wa-tpl"));
         const presets = [
-          { cat: "Slot Confirm", text: "Hello! Your appointment at *Alfaz Habibs Tamluk* is confirmed. We look forward to hosting you at Hospital More, Tamluk." },
-          { cat: "Reminder", text: "Warm reminder from *Alfaz Habibs Tamluk*: Your haircut chair is reserved today. Call us if you need to adjust timing." },
-          { cat: "Direct Message", text: "Thank you for visiting *Alfaz Habibs Tamluk*! Hope your cut is sitting effortlessly—let us know if you need a quick fringe touch-up." }
+          { cat: "Slot Confirm", text: "Hello! Your appointment at *Amjad Habibs Tamluk* is confirmed. We look forward to hosting you at Hospital More, Tamluk." },
+          { cat: "Reminder", text: "Warm reminder from *Amjad Habibs Tamluk*: Your haircut chair is reserved today. Call us if you need to adjust timing." },
+          { cat: "Direct Message", text: "Thank you for visiting *Amjad Habibs Tamluk*! Hope your cut is sitting effortlessly—let us know if you need a quick fringe touch-up." }
         ];
         const p = presets[idx];
         if (!p) return;

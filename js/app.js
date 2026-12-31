@@ -157,7 +157,7 @@
       ? `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
           <div>
-            <span class="eyebrow">Alfaz Habibs Tamluk</span>
+            <span class="eyebrow">Amjad Habibs Tamluk</span>
             <h3 class="font-serif" style="font-size:1.75rem;margin-top:2px;">Notifications</h3>
           </div>
           <button class="icon-btn" type="button" onclick="AtelierUI.closeSheet()" aria-label="Close">${ICONS.close}</button>

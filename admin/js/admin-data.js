@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Alfaz Habibs Tamluk — Admin Data Layer, Payroll Calculator & Activity Audit
+   Amjad Habibs Tamluk — Admin Data Layer, Payroll Calculator & Activity Audit
    Directly shares localStorage keys with ../js/data.js (Buyer Portal).
    ========================================================================== */
 
@@ -21,9 +21,9 @@
   };
 
   const ADMIN_ACTORS = [
-    { id: "alfaz-owner", name: "Alfaz Rahman", role: "Owner", pin: "1234", email: "alfaz@alfazhabibstamluk.demo" },
-    { id: "arjun-mgr", name: "Arjun Sen", role: "Salon Manager", pin: "2222", email: "arjun@alfazhabibstamluk.demo" },
-    { id: "priya-desk", name: "Priya Das", role: "Front Desk", pin: "3333", email: "desk@alfazhabibstamluk.demo" }
+    { id: "amjad-owner", name: "Amjad", role: "Owner", pin: "1234", email: "amjad@amjadhabibstamluk.demo" },
+    { id: "arjun-mgr", name: "Arjun Sen", role: "Salon Manager", pin: "2222", email: "arjun@amjadhabibstamluk.demo" },
+    { id: "priya-desk", name: "Priya Das", role: "Front Desk", pin: "3333", email: "desk@amjadhabibstamluk.demo" }
   ];
 
   const DEFAULT_EMPLOYEES = [
@@ -33,7 +33,7 @@
       role: "Creative Hair Director",
       status: "Current",
       phone: "9830112233",
-      email: "arjun@alfazhabibstamluk.demo",
+      email: "arjun@amjadhabibstamluk.demo",
       shift: "10:00 AM – 8:30 PM",
       joiningDate: "2023-04-12",
       monthlySalary: 28000,
@@ -45,7 +45,7 @@
       bankName: "State Bank of India",
       accountNo: "309184774120",
       ifsc: "SBIN0001824",
-      selfLoginEmail: "arjun@alfazhabibstamluk.demo"
+      selfLoginEmail: "arjun@amjadhabibstamluk.demo"
     },
     {
       id: "emp-zoya",
@@ -53,7 +53,7 @@
       role: "Senior Layer & Texture Stylist",
       status: "Current",
       phone: "9732441100",
-      email: "zoya@alfazhabibstamluk.demo",
+      email: "zoya@amjadhabibstamluk.demo",
       shift: "10:30 AM – 8:30 PM",
       joiningDate: "2024-02-05",
       monthlySalary: 22000,
@@ -65,7 +65,7 @@
       bankName: "HDFC Bank",
       accountNo: "501002398412",
       ifsc: "HDFC0001920",
-      selfLoginEmail: "zoya@alfazhabibstamluk.demo"
+      selfLoginEmail: "zoya@amjadhabibstamluk.demo"
     },
     {
       id: "emp-kabir",
@@ -93,7 +93,7 @@
       role: "Scalp & Styling Specialist",
       status: "Current",
       phone: "9635118822",
-      email: "meera@alfazhabibstamluk.demo",
+      email: "meera@amjadhabibstamluk.demo",
       shift: "11:00 AM – 8:30 PM",
       joiningDate: "2025-01-10",
       monthlySalary: 18000,
@@ -188,7 +188,7 @@
           createdAt: new Date(Date.now() - 1000 * 60 * 25).toISOString(),
           status: "Pending Confirmation",
           branchId: "tamluk-flagship",
-          branchName: "Alfaz Habibs Tamluk",
+          branchName: "Amjad Habibs Tamluk",
           stylistId: "arjun-sen",
           stylistName: "Arjun Sen",
           date: today,
@@ -208,7 +208,7 @@
           createdAt: new Date(Date.now() - 1000 * 60 * 110).toISOString(),
           status: "Confirmed",
           branchId: "tamluk-flagship",
-          branchName: "Alfaz Habibs Tamluk",
+          branchName: "Amjad Habibs Tamluk",
           stylistId: "kabir-mehta",
           stylistName: "Kabir Mehta",
           date: today,
@@ -228,7 +228,7 @@
           createdAt: new Date(Date.now() - 1000 * 60 * 300).toISOString(),
           status: "Pending Confirmation",
           branchId: "tamluk-flagship",
-          branchName: "Alfaz Habibs Tamluk",
+          branchName: "Amjad Habibs Tamluk",
           stylistId: "any",
           stylistName: "Any Available Master Stylist",
           date: tomorrow,
@@ -303,7 +303,7 @@
       {
         id: "act-3",
         timestamp: new Date(now - 1000 * 60 * 195).toISOString(),
-        actorName: "Alfaz Rahman",
+        actorName: "Amjad",
         actorRole: "Owner",
         module: "Employees",
         action: "Updated Staff Profile",
@@ -325,7 +325,7 @@
       alerts: [
         {
           id: "wa-al-1",
-          label: "Alfaz Rahman (Owner)",
+          label: "Amjad (Owner)",
           phone: "+919830000000",
           verified: true,
           enabled: true,
@@ -356,7 +356,7 @@
           category: "Slot Confirm",
           phone: "+919732088912",
           cost: 0.30,
-          message: "Hello Subham Jana, your slot #HB-4092 at Alfaz Habibs Tamluk is confirmed for 05:30 PM with Kabir Mehta.",
+          message: "Hello Subham Jana, your slot #HB-4092 at Amjad Habibs Tamluk is confirmed for 05:30 PM with Kabir Mehta.",
           createdAt: new Date(now - 1000 * 60 * 108).toISOString()
         },
         {
@@ -374,7 +374,7 @@
           category: "Direct Message",
           phone: "+919635044102",
           cost: 0.30,
-          message: "Hi Ananya, complimentary scalp consultation available today between 2 PM and 6 PM at Alfaz Habibs Tamluk.",
+          message: "Hi Ananya, complimentary scalp consultation available today between 2 PM and 6 PM at Amjad Habibs Tamluk.",
           createdAt: new Date(now - 1000 * 60 * 60 * 26).toISOString()
         }
       ]
@@ -781,7 +781,7 @@
       if (!activeAlerts.length) return { sent: 0, skipped: 0, none: true };
       let sent = 0;
       let skipped = 0;
-      const sampleMsg = "New Request #HB-" + Math.floor(1000 + Math.random() * 9000) + " • Guest requested Atelier Signature Haircut at Alfaz Habibs Tamluk.";
+      const sampleMsg = "New Request #HB-" + Math.floor(1000 + Math.random() * 9000) + " • Guest requested Atelier Signature Haircut at Amjad Habibs Tamluk.";
       const self = this;
       activeAlerts.forEach(function (al) {
         const res = self.sendDirectWhatsApp(al.phone, sampleMsg, "New Request");

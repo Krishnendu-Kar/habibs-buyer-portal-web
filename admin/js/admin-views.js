@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Alfaz Habibs Tamluk — Admin View Renderers
+   Amjad Habibs Tamluk — Admin View Renderers
    Modules: Dashboard, Requests, Manage Listings, Activity, Attendance,
             Blank Sheet, Employees & Employee Profile Detail
    ========================================================================== */
@@ -96,7 +96,7 @@
           <div>
             <span class="eyebrow">Operations Overview</span>
             <h1 class="page-title">Salon <em>Dashboard</em></h1>
-            <p class="page-sub">Live sync enabled with the Alfaz Habibs Tamluk buyer portal across requests, listings, and notifications.</p>
+            <p class="page-sub">Live sync enabled with the Amjad Habibs Tamluk buyer portal across requests, listings, and notifications.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="#requests" class="btn btn-outline btn-sm">Review Requests</a>
@@ -249,7 +249,7 @@
             ? '<div class="card" style="text-align:center;padding:34px;color:var(--ink-muted);">No appointment requests match your filter.</div>'
             : filtered.map(function (b) {
                 const waText = encodeURIComponent(
-                  "Hello " + b.guestName + ", this is Alfaz Habibs Tamluk confirming your slot #" + b.refId + " on " + b.date + " at " + b.slot + " with " + b.stylistName + "."
+                  "Hello " + b.guestName + ", this is Amjad Habibs Tamluk confirming your slot #" + b.refId + " on " + b.date + " at " + b.slot + " with " + b.stylistName + "."
                 );
                 const phoneClean = String(b.guestPhone || "").replace(/[^0-9]/g, "");
                 return `
@@ -787,7 +787,7 @@
               <span class="badge ${emp.selfLoginEmail ? "badge-confirmed" : "badge-muted"}">${emp.selfLoginEmail ? "Linked" : "Not linked"}</span>
             </div>
             <form id="selfLoginForm" style="display:flex;gap:8px;flex-wrap:wrap;">
-              <input type="email" class="input" name="selfEmail" style="max-width:340px;" value="${esc(emp.selfLoginEmail || "")}" placeholder="staff@alfazhabibstamluk.demo" required>
+              <input type="email" class="input" name="selfEmail" style="max-width:340px;" value="${esc(emp.selfLoginEmail || "")}" placeholder="staff@amjadhabibstamluk.demo" required>
               <button type="submit" class="btn btn-outline btn-sm">Link login</button>
             </form>
           </section>
@@ -885,7 +885,7 @@
       const balance = Number(wa.balance) || 0;
       const lowBalance = balance < cost;
       const toPhone = state.waPhone || "+91 98300 00000";
-      const msgBody = state.waMessage || "Hello! *Alfaz Habibs Tamluk* confirms your haircut appointment. Arrive 5 minutes early for your complimentary consultation.";
+      const msgBody = state.waMessage || "Hello! *Amjad Habibs Tamluk* confirms your haircut appointment. Arrive 5 minutes early for your complimentary consultation.";
       const recentGuests = Store.getBookings().slice(0, 3);
       const logFilter = state.waLogFilter || "All";
       const logQuery = (state.waLogQuery || "").toLowerCase().trim();
@@ -900,17 +900,17 @@
         {
           label: "Slot Confirm",
           cat: "Slot Confirm",
-          text: "Hello! Your appointment at *Alfaz Habibs Tamluk* is confirmed. We look forward to hosting you at Hospital More, Tamluk."
+          text: "Hello! Your appointment at *Amjad Habibs Tamluk* is confirmed. We look forward to hosting you at Hospital More, Tamluk."
         },
         {
           label: "Reminder",
           cat: "Reminder",
-          text: "Warm reminder from *Alfaz Habibs Tamluk*: Your haircut chair is reserved today. Call us if you need to adjust timing."
+          text: "Warm reminder from *Amjad Habibs Tamluk*: Your haircut chair is reserved today. Call us if you need to adjust timing."
         },
         {
           label: "Follow-up",
           cat: "Direct Message",
-          text: "Thank you for visiting *Alfaz Habibs Tamluk*! Hope your cut is sitting effortlessly—let us know if you need a quick fringe touch-up."
+          text: "Thank you for visiting *Amjad Habibs Tamluk*! Hope your cut is sitting effortlessly—let us know if you need a quick fringe touch-up."
         }
       ];
 
@@ -1016,7 +1016,7 @@
                   <div class="wa-avatar">AH</div>
                   <div style="min-width:0;">
                     <div style="font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:5px;">
-                      <span>Alfaz Habibs Tamluk</span>
+                      <span>Amjad Habibs Tamluk</span>
                       <span style="width:14px;height:14px;border-radius:50%;background:#25d366;color:#fff;font-size:9px;display:inline-grid;place-items:center;">✓</span>
                     </div>
                     <div style="font-size:11px;opacity:0.82;">Official Business Account</div>

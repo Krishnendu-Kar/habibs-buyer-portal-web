@@ -19,21 +19,21 @@
   };
 
   const DEFAULT_STUDIO_CONFIG = {
-    brandName: "Alfaz Habibs Tamluk",
+    brandName: "Amjad Habibs Tamluk",
     shortMark: "AH",
     tagline: "Signature Haircut & Grooming Studio",
     address: "Hospital More, Manicktala Main Road, Tamluk, Purba Medinipur, WB 721636",
     area: "Hospital More, Tamluk",
     phoneDisplay: "+91 98300 00000",
     whatsappNumber: "919830000000",
-    email: "concierge@alfazhabibstamluk.demo",
+    email: "concierge@amjadhabibstamluk.demo",
     hours: "Open Daily • 10:00 AM – 9:00 PM"
   };
 
   const DEFAULT_BRANCHES = [
     {
       id: "tamluk-flagship",
-      name: "Alfaz Habibs Tamluk",
+      name: "Amjad Habibs Tamluk",
       area: "Hospital More, Tamluk",
       address: "Hospital More, Manicktala Main Road, Tamluk, Purba Medinipur, WB 721636",
       hours: "10:00 AM – 9:00 PM",
@@ -391,7 +391,7 @@
     {
       title: "Why Dry Detailing Matters",
       tag: "CUTTING SCIENCE",
-      tip: "Wet hair stretches up to 30% longer. At Alfaz Habibs Tamluk, final silhouette refinement happens dry so your cut falls seamlessly when you wake up."
+      tip: "Wet hair stretches up to 30% longer. At Amjad Habibs Tamluk, final silhouette refinement happens dry so your cut falls seamlessly when you wake up."
     },
     {
       title: "Preserving Curtain Fringe Bounce",
@@ -611,7 +611,7 @@
           {
             id: "notif-welcome",
             type: "Salon Update",
-            title: "Welcome to Alfaz Habibs Tamluk",
+            title: "Welcome to Amjad Habibs Tamluk",
             body: "Complimentary 10-minute bone-structure & texture consultation is included with every haircut.",
             href: "services.html",
             read: false,
